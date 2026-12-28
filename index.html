@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>كيمي وجني · ليلة ١/١/٢٠٢٧</title>
-    <meta name="description" content="هدية السنة الجديدة ١/١/٢٠٢٧ من كيمي لجنجونتي — ذكرياتنا، مشغل الأسطوانات الكلاسيكي، وأمنيتي الوحيدة يوم ٢٧/٧/٢٠٢٧." />
+    <meta name="description" content="هدية السنة الجديدة ١/١/٢٠٢٧ — هتفتح لوحدها يوم ١ يناير ٢٠٢٧ الساعة ١٢ بالليل بتوقيت مصر." />
     <meta property="og:title" content="كيمي وجني · ليلة ١/١/٢٠٢٧" />
     <meta property="og:description" content="في أول يوم من ٢٠٢٧.. فيه حكاية مستنياكي، وأمنية وحيدة يوم ٢٧/٧/٢٠٢٧." />
     <meta property="og:type" content="website" />
@@ -19,20 +19,162 @@
     <meta name="twitter:title" content="كيمي وجني · ليلة ١/١/٢٠٢٧" />
     <meta name="twitter:description" content="في أول يوم من ٢٠٢٧.. فيه حكاية مستنياكي، وأمنية وحيدة يوم ٢٧/٧/٢٠٢٧." />
     <meta name="twitter:image" content="https://karimelgabry1-ops.github.io/love-jana-2027-v3/heart-kj-512.png" />
-    <meta name="theme-color" content="#120508" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/love-jana-2027-v3/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/love-jana-2027-v3/heart-kj-512.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/love-jana-2027-v3/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/love-jana-2027-v3/assets/index-v3b.js"></script>
-    <link rel="stylesheet" crossorigin href="/love-jana-2027-v3/assets/index-BDEUVGfE.css">
+    <meta name="theme-color" content="#F3EADE" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./heart-kj-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <style>
+      :root {
+        --beige: #F3EADE;
+        --burgundy: #8E243B;
+        --burgundy-soft: rgba(142, 36, 59, 0.10);
+        --burgundy-line: rgba(142, 36, 59, 0.20);
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        background:
+          radial-gradient(120% 70% at 50% -10%, #fbf5ec 0%, #F3EADE 55%, #ecdfcd 100%);
+        color: var(--burgundy);
+        font-family: "IBM Plex Sans Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+        text-align: center;
+        overflow-x: hidden;
+      }
+      .wrap { width: 100%; max-width: 380px; }
+      .heart {
+        width: 92px;
+        height: 92px;
+        display: block;
+        margin: 0 auto 20px;
+        filter: drop-shadow(0 10px 22px rgba(142, 36, 59, 0.22));
+        animation: beat 3.6s ease-in-out infinite;
+      }
+      @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        12% { transform: scale(1.06); }
+        24% { transform: scale(1); }
+        36% { transform: scale(1.04); }
+        48% { transform: scale(1); }
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        opacity: 0.55;
+        margin: 0 0 10px;
+      }
+      h1 {
+        font-size: clamp(26px, 7.6vw, 34px);
+        line-height: 1.45;
+        font-weight: 700;
+        margin: 0 0 12px;
+      }
+      .sub {
+        font-size: 14.5px;
+        line-height: 1.95;
+        margin: 0;
+        opacity: 0.82;
+      }
+      .rule {
+        width: 46px;
+        height: 1px;
+        background: var(--burgundy-line);
+        margin: 22px auto;
+      }
+      .clock {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 0 auto;
+      }
+      .unit {
+        background: var(--burgundy-soft);
+        border: 1px solid var(--burgundy-line);
+        border-radius: 14px;
+        padding: 12px 2px 10px;
+      }
+      .num {
+        display: block;
+        font-size: clamp(26px, 8.4vw, 32px);
+        font-weight: 700;
+        line-height: 1.05;
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
+        letter-spacing: 0.01em;
+      }
+      .lbl {
+        display: block;
+        margin-top: 7px;
+        font-size: 10.5px;
+        letter-spacing: 0.04em;
+        opacity: 0.62;
+      }
+      .foot {
+        margin: 26px 0 0;
+        font-size: 12px;
+        line-height: 1.9;
+        opacity: 0.55;
+      }
+      .noscript {
+        margin-top: 20px;
+        font-size: 13px;
+        line-height: 1.9;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .heart { animation: none; }
+      }
+    </style>
   </head>
-  <body class="bg-[#120508] text-[#F3EADE] antialiased selection:bg-[#7A1830] selection:text-[#F3EADE]">
-    <div id="root"></div>
+  <body>
+    <main class="wrap">
+      <img class="heart" src="./heart-kj-512.png" alt="قلب فيه الحرفين K و J" width="92" height="92" />
+      <p class="eyebrow">K · J</p>
+      <h1>هديتك مستنياكي</h1>
+      <p class="sub">هتفتح لوحدها يوم ١ يناير ٢٠٢٧<br />الساعة ١٢ بالليل بتوقيت مصر</p>
+      <div class="rule"></div>
+      <div class="clock" role="timer" aria-live="off" aria-label="الوقت المتبقي">
+        <div class="unit"><span class="num" id="d">--</span><span class="lbl">يوم</span></div>
+        <div class="unit"><span class="num" id="h">--</span><span class="lbl">ساعة</span></div>
+        <div class="unit"><span class="num" id="m">--</span><span class="lbl">دقيقة</span></div>
+        <div class="unit"><span class="num" id="s">--</span><span class="lbl">ثانية</span></div>
+      </div>
+      <p class="foot">كل حاجة اتجهزت… فاضل بس الوقت</p>
+      <noscript><p class="noscript">العد التنازلي محتاج JavaScript. الموقع هيفتح يوم ١ يناير ٢٠٢٧ الساعة ١٢ بالليل بتوقيت مصر.</p></noscript>
+    </main>
+    <script>
+      (function () {
+        var DEADLINE = Date.UTC(2026, 11, 31, 22, 0, 0);
+        var KEY = 'lj2027_open';
+        var d = document.getElementById('d');
+        var h = document.getElementById('h');
+        var m = document.getElementById('m');
+        var s = document.getElementById('s');
+        function pad(n) { return n < 10 ? '0' + n : '' + n; }
+        function tick() {
+          var left = DEADLINE - Date.now();
+          if (left <= 0) {
+            try { localStorage.setItem(KEY, '1'); } catch (e) {}
+            location.replace('./app.html');
+            return;
+          }
+          var total = Math.floor(left / 1000);
+          d.textContent = String(Math.floor(total / 86400));
+          h.textContent = pad(Math.floor((total % 86400) / 3600));
+          m.textContent = pad(Math.floor((total % 3600) / 60));
+          s.textContent = pad(total % 60);
+        }
+        tick();
+        window.__ljTick = tick;
+        setInterval(tick, 250);
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) tick();
+        });
+      })();
+    </script>
   </body>
 </html>
