@@ -1,0 +1,6 @@
+{
+  "name": "كيمي وجني — ليلة ٢٠٢٧",
+  "description": "هدية السنة الجديدة ١/١/٢٠٢٧ من كيمي لجنجونتي، بذكرياتنا وأمنيتي الوحيدة يوم ٢٧/٧/٢٠٢٧ ومشغل أسطوانات كلاسيكي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
