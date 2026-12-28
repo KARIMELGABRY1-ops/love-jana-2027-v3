@@ -2,16 +2,38 @@
 <html lang="ar" dir="rtl">
   <head>
     <script>
-      /* العد التنازلي: قبل 2027-01-01 00:00 (Africa/Cairo) مفيش دخول للموقع */
+      /* قبل 2027-01-01 00:00 (Africa/Cairo) مفيش دخول غير بلينك المعاينة ?k=<المفتاح>.
+         الريبو فيه SHA-256 بس، والمفتاح بيتحفظ في المتصفح عشان التنقل يفضل شغال. */
       (function () {
         var DEADLINE = Date.UTC(2026, 11, 31, 22, 0, 0);
-        var KEY = 'lj2027_open';
+        var OPEN = 'lj2027_open';
+        var PK = 'lj2027_k';
+        var HASH = 'a0a4b36a3448428f4345e685a3092d7758fc5f17701f186fc7729283c4999aac';
         if (Date.now() >= DEADLINE) {
-          try { localStorage.setItem(KEY, '1'); } catch (e) {}
+          try { localStorage.setItem(OPEN, '1'); } catch (e) {}
           return;
         }
-        try { localStorage.removeItem(KEY); } catch (e) {}
-        location.replace('./');
+        try { localStorage.removeItem(OPEN); } catch (e) {}
+        document.documentElement.style.visibility = 'hidden';
+        function show() { document.documentElement.style.visibility = ''; }
+        function bail() { location.replace('./'); }
+        var m = location.search.match(/[?&]k=([0-9a-fA-F]{40})/);
+        var cands = [];
+        if (m) cands.push(m[1]);
+        try { var st = localStorage.getItem(PK); if (st) cands.push(st); } catch (e) {}
+        if (!cands.length || !window.crypto || !crypto.subtle || !window.TextEncoder) { bail(); return; }
+        function check(i) {
+          if (i >= cands.length) { bail(); return; }
+          crypto.subtle.digest('SHA-256', new TextEncoder().encode(cands[i])).then(function (buf) {
+            var v = new Uint8Array(buf), out = '';
+            for (var j = 0; j < v.length; j++) out += ('0' + v[j].toString(16)).slice(-2);
+            if (out === HASH) {
+              try { localStorage.setItem(PK, cands[i]); } catch (e) {}
+              show();
+            } else { check(i + 1); }
+          }).catch(function () { check(i + 1); });
+        }
+        check(0);
       })();
     </script>
 
