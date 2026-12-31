@@ -414,3 +414,237 @@ section.paper::after { content: ""; position: absolute; inset: auto 0 0; height:
 .flap-left.flap-open { translate: -100% 0; } .flap-right.flap-open { translate: 100% 0; }
 .wax-seal { translate: -50% -50%; width: 112px; height: 112px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; color: #7A1830; background: radial-gradient(circle at 35% 30%, #FFF4E6, #D9BFA0); box-shadow: 0 8px 20px #000a, inset 0 0 0 9px #E7D3B8, inset 0 0 0 11px #B8977A; cursor: pointer; animation: beat 2s infinite; }
 @media (prefers-reduced-motion: reduce) { .heart-live, .heart-live .heart-pop, .day-love, .wax-seal { animation: none; } }
+
+/* ============================================================
+   ورق بردي مجسّم — رسالة كريم لجنجونتي + توقيعه
+   ============================================================ */
+.papyrus-stage {
+  perspective: 1150px;
+  perspective-origin: 50% 30%;
+  margin: 1.9rem 0 2.6rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+.papyrus-stage.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.papyrus-3d {
+  position: relative;
+  transform: rotateX(5.5deg) rotateZ(-0.35deg);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.62));
+}
+
+.papyrus-sheet {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px 13px 7px 15px;
+  background-color: #f3e7cd;
+  background-image:
+    radial-gradient(75% 45% at 18% 6%, rgba(168, 124, 58, 0.14), rgba(168, 124, 58, 0) 62%),
+    radial-gradient(70% 50% at 86% 94%, rgba(150, 104, 44, 0.16), rgba(150, 104, 44, 0) 64%),
+    radial-gradient(45% 30% at 70% 40%, rgba(184, 146, 82, 0.10), rgba(184, 146, 82, 0) 70%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(122, 86, 38, 0.085) 0 1px,
+      rgba(255, 255, 255, 0) 1px 27px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(122, 86, 38, 0.028) 0 1px,
+      rgba(255, 255, 255, 0) 1px 6px
+    ),
+    linear-gradient(178deg, #f8f1e0 0%, #f2e5cb 46%, #ecdcbb 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 84, 40, 0.20),
+    inset 0 0 40px rgba(138, 98, 44, 0.18),
+    inset 0 -18px 26px rgba(120, 84, 40, 0.10),
+    inset 0 16px 22px rgba(255, 252, 240, 0.55);
+}
+
+/* ألياف الورق وحواف قديمة */
+.papyrus-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(38% 22% at 22% 18%, rgba(150, 106, 46, 0.10), rgba(150, 106, 46, 0) 70%),
+    radial-gradient(30% 18% at 78% 62%, rgba(150, 106, 46, 0.09), rgba(150, 106, 46, 0) 72%),
+    radial-gradient(26% 14% at 52% 88%, rgba(150, 106, 46, 0.07), rgba(150, 106, 46, 0) 74%),
+    repeating-linear-gradient(
+      91deg,
+      rgba(105, 72, 30, 0.035) 0 1px,
+      rgba(255, 255, 255, 0) 1px 13px
+    ),
+    radial-gradient(120% 8% at 50% 0%, rgba(96, 62, 24, 0.16), rgba(96, 62, 24, 0) 100%),
+    radial-gradient(120% 8% at 50% 100%, rgba(96, 62, 24, 0.20), rgba(96, 62, 24, 0) 100%),
+    linear-gradient(
+      90deg,
+      rgba(104, 70, 28, 0.20) 0%,
+      rgba(104, 70, 28, 0) 5%,
+      rgba(104, 70, 28, 0) 95%,
+      rgba(104, 70, 28, 0.22) 100%
+    );
+  opacity: 0.85;
+}
+
+.papyrus-inner {
+  position: relative;
+  z-index: 1;
+  max-height: min(64vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 26px 20px 30px;
+  direction: rtl;
+  text-align: right;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 96, 40, 0.45) rgba(255, 255, 255, 0);
+}
+.papyrus-inner::-webkit-scrollbar {
+  width: 4px;
+}
+.papyrus-inner::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0);
+}
+.papyrus-inner::-webkit-scrollbar-thumb {
+  background: rgba(140, 96, 40, 0.42);
+  border-radius: 999px;
+}
+.papyrus-inner:focus-visible {
+  outline: 2px solid rgba(140, 96, 40, 0.55);
+  outline-offset: -5px;
+}
+
+.papyrus-p {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  line-height: 2.05;
+  color: #4a2a18;
+  margin: 0 0 15px;
+  text-wrap: pretty;
+}
+.papyrus-p:first-child {
+  color: #5f1124;
+  font-weight: 700;
+  font-size: 17.5px;
+}
+.papyrus-p:last-of-type {
+  margin-bottom: 6px;
+}
+
+.papyrus-sign {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 6px 4px 0;
+}
+.papyrus-sign-ink {
+  width: 126px;
+  height: auto;
+  transform: rotate(-3.5deg);
+  opacity: 0.95;
+  filter: drop-shadow(0 1px 0 rgba(90, 17, 34, 0.18));
+}
+
+.papyrus-rod {
+  position: relative;
+  z-index: 2;
+  height: 15px;
+  margin: 0 -9px;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      180deg,
+      #e6d3a6 0%,
+      #c8a566 26%,
+      #a87f42 52%,
+      #7c5a2a 74%,
+      #c9a96a 100%
+    );
+  box-shadow:
+    0 8px 14px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(70, 44, 12, 0.5);
+}
+.papyrus-rod::before,
+.papyrus-rod::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #f0dfb4, #8a6631 65%, #5c401c);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+.papyrus-rod::before {
+  right: -3px;
+}
+.papyrus-rod::after {
+  left: -3px;
+}
+.papyrus-rod-top {
+  margin-bottom: -2px;
+}
+.papyrus-rod-bottom {
+  margin-top: -2px;
+}
+
+.papyrus-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(236, 220, 187, 0.97) 6%,
+    rgba(236, 220, 187, 0.72) 46%,
+    rgba(236, 220, 187, 0) 100%
+  );
+  transition: opacity 0.35s ease;
+}
+.papyrus-stage.is-at-end .papyrus-fade {
+  opacity: 0;
+}
+
+.papyrus-cue {
+  position: absolute;
+  left: 50%;
+  bottom: -17px;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #e7cea0;
+  background: rgba(24, 6, 11, 0.92);
+  border: 1px solid rgba(207, 169, 110, 0.45);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  animation: papyrusCue 2.4s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+.papyrus-stage.is-at-end .papyrus-cue {
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes papyrusCue {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .papyrus-stage { transition: none; opacity: 1; transform: none; }
+  .papyrus-cue { animation: none; }
+}

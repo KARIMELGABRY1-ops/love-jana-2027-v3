@@ -1,6 +1,7 @@
 import React from 'react';
 import { Heart } from 'lucide-react';
 import { GENERATED_ART, SITE_CONFIG, waUrl } from '../data/loveData';
+import { PapyrusLetter } from './PapyrusLetter';
 
 interface FinaleSectionProps {
   onBurst: (x: number, y: number, count?: number) => void;
@@ -27,6 +28,9 @@ export function FinaleSection({ onBurst }: FinaleSectionProps) {
             <p key={i}>{line}</p>
           ))}
         </div>
+
+        {/* رسالة كريم على ورق البردي + توقيعه — آخر حاجة قبل السؤال */}
+        <PapyrusLetter />
 
         <h2 className="font-serif-ar text-3xl font-bold text-[#F3EADE] text-balance leading-snug">
           هتكمّلي معايا ٢٠٢٧ والعمر كله يا جنجونتي؟
