@@ -73,9 +73,6 @@ export function Wishes2027Section() {
           <h2 className="font-serif-ar text-3xl font-bold text-[#F3EADE] leading-snug text-balance">
             اللحظة اللي بحلم بيها · ٢٧ / ٧ / ٢٠٢٧
           </h2>
-          <p className="text-sm text-[#D6C4BC] leading-relaxed">
-            مجسم ٣D للعريس وهو بيلبّس عروسته الدبلة.. لفي المجسم بإيدك أو قربّي على الدبلة، ودي أكتر حاجة هسعى أحققها في ٢٠٢٧.
-          </p>
         </div>
 
         {/* Interactive 3D Sculptural Bride & Groom Ring-Exchange Scene */}
